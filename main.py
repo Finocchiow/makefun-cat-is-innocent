@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Render entry.png: a cat insisting it is innocent. Stdlib only."""
-import math, struct, zlib
+import math, os, struct, zlib
 
 W = H = 1024
 px = bytearray(W * H * 3)
@@ -142,5 +142,8 @@ png = (b"\x89PNG\r\n\x1a\n"
        + chunk(b"IHDR", struct.pack(">IIBBBBB", W, H, 8, 2, 0, 0, 0))
        + chunk(b"IDAT", zlib.compress(raw, 9))
        + chunk(b"IEND", b""))
-open("entry.png", "wb").write(png)
-print("entry.png", W, H, len(png), "bytes")
+out_dir = "/output" if os.path.isdir("/output") else "."
+out_path = os.path.join(out_dir, "entry.png")
+with open(out_path, "wb") as fh:
+    fh.write(png)
+print(out_path, W, H, len(png), "bytes")
